@@ -1,0 +1,117 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start NGA Fin Suite",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Upload NGA Fin Suite to GitHub",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"-A"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Commit and Push NGA Fin Suite",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"git diff --cached --quiet || git commit -m \"Update NGA Fin Suite\" && (git remote get-url origin || git remote add origin https://github.com/aauprightguy59-debug/nga-fin-suite.git) && git push -u origin HEAD"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify NGA Fin Suite GitHub Upload",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"git remote -v && git status --short --branch && git log -1 --oneline"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Configure NGA Fin Suite GitHub Remote",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"remote",
+				"add",
+				"origin",
+				"https://github.com/aauprightguy59-debug/nga-fin-suite.git"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Push NGA Fin Suite Explicit",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d C:\\Users\\GECN\\Downloads\\nga-fin-suite && git remote remove origin 2>NUL & git remote add origin https://github.com/aauprightguy59-debug/nga-fin-suite.git && git add -A && git diff --cached --quiet || git commit -m \"Update NGA Fin Suite\" && git push -u origin HEAD"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Upload Repository with Node Git",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const cp=require('child_process'); const cwd='C:\\\\Users\\\\GECN\\\\Downloads\\\\nga-fin-suite'; const run=(args)=>cp.execFileSync('git',['-C',cwd,...args],{stdio:'inherit'}); try{run(['remote','get-url','origin'])}catch{run(['remote','add','origin','https://github.com/aauprightguy59-debug/nga-fin-suite.git'])}; run(['add','-A']); let dirty=cp.spawnSync('git',['-C',cwd,'diff','--cached','--quiet']); if(dirty.status!==0){run(['-c','user.name=GitHub Copilot','-c','user.email=copilot@github.com','commit','-m','Update NGA Fin Suite'])}; run(['push','-u','origin','HEAD'])"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run GitHub Upload Script",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"C:\\Users\\GECN\\Downloads\\nga-fin-suite\\upload-github.cjs"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Remove Temporary Upload Script",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"require('fs').unlinkSync('C:\\\\Users\\\\GECN\\\\Downloads\\\\nga-fin-suite\\\\upload-github.cjs')"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
