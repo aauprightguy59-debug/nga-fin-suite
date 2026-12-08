@@ -1,0 +1,79 @@
+name: Validate application
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: test-root-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -ptest-root-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run lint
+
+      - name: Test database policies
+        run: npm test
+
+      - name: Lint PHP API
+        run: php -l public/api.php
+
+      - name: Lint private config and staff CLI
+        run: |
+          php -l backend/config.example.php
+          php -l backend/create-platform-user.php
+
+      - name: Create test database
+        run: mysql --host=127.0.0.1 --user=root --password=test-root-password --execute="CREATE DATABASE ngafin_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+
+      - name: Import and validate MySQL schema
+        run: mysql --host=127.0.0.1 --user=root --password=test-root-password ngafin_test < database/schema.mysql.sql
+
+      - name: Build static application
+        run: npm run build
+
+      - name: Save build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nga-fin-suite-dist
+          path: dist/
+          retention-days: 7
