@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b3d2e" />
+    <title>Privacy Policy | NGA-Fin Suite</title>
+    <style>
+      :root { color-scheme: light; font-family: Georgia, "Times New Roman", serif; color: #18251e; background: #f4f7f4; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      header { padding: 20px 24px; color: white; background: #0b3d2e; border-bottom: 4px solid #FAB81B; }
+      .header-inner { max-width: 820px; margin: 0 auto; display: flex; align-items: center; gap: 18px; }
+      .logo { width: 88px; height: 88px; flex: none; object-fit: contain; border-radius: 50%; background: white; }
+      header p { margin: 0 0 8px; color: #bce5cb; font: 700 11px/1.4 Arial, sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+      h1 { margin: 0; font-size: 34px; }
+      main { max-width: 820px; margin: 36px auto 80px; padding: 0 24px; }
+      h2 { margin: 32px 0 8px; font-size: 20px; }
+      p, li { font-size: 16px; line-height: 1.7; }
+      a { color: #006b41; }
+      .updated { color: #5a6b61; font: 13px/1.5 Arial, sans-serif; }
+      footer { border-top: 1px solid #d5dfd8; padding-top: 18px; color: #5a6b61; font: 13px/1.6 Arial, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <header><div class="header-inner"><img class="logo" src="/ngafin-logo.svg" alt="NGA-Fin Suite logo" /><div><p>NGA-Fin Suite</p><h1>Privacy Policy</h1></div></div></header>
+    <main>
+      <p class="updated">Last updated: October 1, 2026</p>
+      <p>This notice describes how information is handled when you use NGA-Fin Suite's demonstration and live testing workspaces. The live workspace is a testing environment, not a production financial service.</p>
+
+      <h2>Information in the demo</h2>
+      <p>Demo roles use bundled sample records. Do not treat them as real financial records or enter confidential personal information into the demo.</p>
+
+      <h2>Information in live testing</h2>
+      <p>When you create an account or use a live workspace, the application processes your account email and profile name, organization membership and role, and records you submit, review, or approve. The live workspace stores these records in the MySQL database configured by the site operator. The cPanel-hosted PHP API handles sign-in and session management.</p>
+      <p>Organization membership controls access to live records through database row-level security. Audit events record changes to supported finance and compliance records. Invitations contain an email address when supplied, an assigned role, an expiry, and a one-way token hash; the raw invitation token is shared in the invitation link.</p>
+
+      <h2>Use test data</h2>
+      <p>Use fabricated data and test accounts. Do not upload or enter bank credentials, payment-card data, government identifiers, health records, or other sensitive personal information. Do not use this testing build as the system of record for real funds or statutory filings.</p>
+
+      <h2>Service providers and retention</h2>
+      <p>Authentication and live database processing are provided by the cPanel host and MySQL database configured for this deployment. The site operator controls hosting, database access, backups, and retention. Ask the organization or site administrator how to request account or data changes. Signing out does not delete records already saved to an organization.</p>
+
+      <h2>Your responsibilities</h2>
+      <p>Use a unique password, keep invitation links private, and only access organizations you are authorized to test. Organization administrators should remove test accounts and data when testing is complete.</p>
+
+      <footer>This testing notice is informational and may need revision before the service is used with real people or operational records.</footer>
+    </main>
+  </body>
+</html>
