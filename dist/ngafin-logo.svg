@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500" fill="none">
+  <defs>
+    <!-- 3D Gradients -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="45%" stop-color="#FAB81B"/>
+      <stop offset="100%" stop-color="#E5A017"/>
+    </linearGradient>
+    
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00A86B"/>
+      <stop offset="50%" stop-color="#008751"/>
+      <stop offset="100%" stop-color="#005A36"/>
+    </linearGradient>
+
+    <!-- Circular Clipping for perfect circle fit -->
+    <clipPath id="circleClip">
+      <circle cx="250" cy="250" r="240"/>
+    </clipPath>
+
+    <!-- 3D Filter Drop Shadows -->
+    <filter id="drop3D" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+
+    <filter id="text3D" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#003822" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <!-- Circular Outer Rings (NO white background, fully transparent fill) -->
+  <circle cx="250" cy="250" r="238" stroke="url(#goldGrad)" stroke-width="5" stroke-dasharray="8 6" opacity="0.85"/>
+  <circle cx="250" cy="250" r="226" stroke="#008751" stroke-width="4" opacity="0.6"/>
+  
+  <!-- Subtle dark emerald / transparent circular vignette backing -->
+  <circle cx="250" cy="250" r="220" fill="#008751" fill-opacity="0.08"/>
+
+  <!-- Main Emblem Group -->
+  <g id="emblem" filter="url(#drop3D)">
+    <!-- Top Gold Shield with Green Checkmark -->
+    <g id="shield" transform="translate(0, -6)">
+      <path d="M 250 48 
+               C 268 48 284 53 284 65 
+               C 284 98 274 120 250 142 
+               C 226 120 216 98 216 65 
+               C 216 53 232 48 250 48 Z" 
+            fill="url(#goldGrad)"/>
+      <!-- Shield Checkmark -->
+      <path d="M 234 94 L 246 109 L 268 76" 
+            stroke="#008751" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Open Book -->
+    <g id="book">
+      <!-- Left Main Page -->
+      <path d="M 246 126 
+               C 220 131 178 133 138 120 
+               L 138 256 
+               C 178 270 220 268 246 262 Z" 
+            fill="url(#greenGrad)"/>
+      
+      <!-- Right Main Page -->
+      <path d="M 254 126 
+               C 280 131 322 133 362 120 
+               L 362 256 
+               C 322 270 280 268 254 262 Z" 
+            fill="url(#greenGrad)"/>
+
+      <!-- Left Page 5 Gold Lines -->
+      <g stroke="url(#goldGrad)" stroke-width="6" stroke-linecap="round">
+        <line x1="158" y1="148" x2="206" y2="147"/>
+        <line x1="158" y1="170" x2="206" y2="169"/>
+        <line x1="158" y1="192" x2="206" y2="191"/>
+        <line x1="158" y1="214" x2="206" y2="213"/>
+        <line x1="158" y1="236" x2="206" y2="235"/>
+      </g>
+
+      <!-- Right Page 5 Gold Lines -->
+      <g stroke="url(#goldGrad)" stroke-width="6" stroke-linecap="round">
+        <line x1="294" y1="147" x2="342" y2="148"/>
+        <line x1="294" y1="169" x2="342" y2="170"/>
+        <line x1="294" y1="191" x2="342" y2="192"/>
+        <line x1="294" y1="213" x2="342" y2="214"/>
+        <line x1="294" y1="235" x2="342" y2="236"/>
+      </g>
+
+      <!-- Lower Curved Page Ribbons / Base -->
+      <path d="M 138 265 C 178 279 216 282 246 293 L 246 303 C 216 291 178 288 138 274 Z" 
+            fill="#005A36"/>
+      <path d="M 362 265 C 322 279 284 282 254 293 L 254 303 C 284 291 322 288 362 274 Z" 
+            fill="#005A36"/>
+
+      <!-- Central Nigerian Naira Symbol (₦) with 3D Depth -->
+      <g fill="url(#goldGrad)">
+        <!-- Left vertical bar -->
+        <rect x="215" y="154" width="15" height="94" rx="2.5"/>
+        <!-- Right vertical bar -->
+        <rect x="270" y="154" width="15" height="94" rx="2.5"/>
+        <!-- Diagonal connecting bar -->
+        <polygon points="215,156 230,156 285,246 270,246"/>
+        <!-- Upper crossbar -->
+        <rect x="198" y="184" width="104" height="10.5" rx="2.5"/>
+        <!-- Lower crossbar -->
+        <rect x="198" y="206" width="104" height="10.5" rx="2.5"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Typography with 3D Depth -->
+  <!-- NGA-Fin Suite in 3D Format -->
+  <g filter="url(#text3D)">
+    <!-- 3D Shadow extrusion layers -->
+    <text x="250" y="360" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif" 
+          font-weight="900" font-size="44" 
+          fill="#003822" text-anchor="middle" letter-spacing="-0.02em">
+      NGA-Fin Suite
+    </text>
+    <text x="250" y="359" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif" 
+          font-weight="900" font-size="44" 
+          fill="#005230" text-anchor="middle" letter-spacing="-0.02em">
+      NGA-Fin Suite
+    </text>
+    <text x="250" y="358" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif" 
+          font-weight="900" font-size="44" 
+          fill="#008751" text-anchor="middle" letter-spacing="-0.02em">
+      NGA-Fin Suite
+    </text>
+  </g>
+
+  <!-- Subtitle: NGO FINANCE • AUDIT PLATFORM -->
+  <text x="250" y="388" 
+        font-family="system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif" 
+        font-weight="800" font-size="12" 
+        fill="url(#goldGrad)" text-anchor="middle" letter-spacing="0.22em">
+    NGO FINANCE • AUDIT PLATFORM
+  </text>
+</svg>
